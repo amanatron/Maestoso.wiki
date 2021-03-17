@@ -23,4 +23,16 @@ Notes are stored inside the `track_list` attr of `Tracklist ` and some of its me
 * `Note.velocity` - this attr stores the velocity (intensity/dynamics) of the note
 * `Note.ts` - this attr stores the instantaneous time signature 
 * `Note.note_length` - this attr stores the musical length of the note where 1 = Crotchet, 0.5 = Quaver etc.. 
-* `Note.return_duration()` - this attr returns the total duration of the note (in seconds)
+* `Note.return_duration()` - this method returns the total duration of the note (in seconds)
+
+## Retrieving High Level information 
+Maestoso has several in-built functions that allow you to further breakdown tracklists for more relevant information retrieval - you can see them all [here](https://github.com/amanatron/Maestoso/blob/main/tracklist_functions.py). Some of these functions are:
+* `find_pitch_range(tracklist)` - this function takes `Tracklist.track_list` as an argument and returns an ordered array of all MIDI pitch values that fall between the max and min pitch values in the MIDI file 
+* `create_timecode_hash(tracklist)` - this function again takes `Tracklist.track_list` as an argument and returns a 'polyphonic' time:pitch map of all notes within the tracklist 
+* `create_monophonic(timecode_hash)` - this function takes `create_timecode_hash(tracklist)` as it's argument and converts multi-instrumental midi files to monophonic melodies. This function returns a list of Note objects
+* `create_chord_list(tracklist,PPQN)` - this function takes two arguments (Tracklist.track_list and PPQN) and returns a list of Chord objects derived from the midi file. The Chord objects hold the following attributes:
+* `Chord.name` 
+* `Chord.notes`
+* `Chord.start_time`
+* `Chord.end_time`
+
