@@ -1,0 +1,26 @@
+# Basic Functions and Methods 
+Maestoso makes heavy use of the [pretty_midi](https://craffel.github.io/pretty-midi/) module to break down MIDI files. Although it uses it's own classes and methods to manipulate MIDI information to better fit the structure of the program. Everything in Maestoso rests inside the `Tracklist ` object. This object stores all the relevant information found within the imported MIDI file. Some of its attr and methods are:
+* `Tracklist.PPQN` - this attr stores the PPQN or Pulses per quarter note 
+* `Tracklist.ts_changes` - this attr stores a list of pretty_midi time_signature objects and each time_signature objects stores the following attributes: onset time (in seconds), numerator and denominator. The time_signature information can be accessed with the syntax `Tracklist.ts_changes[i].denominator` or `Tracklist.ts_changes[i].numerator` where `i` is the index of the time_signature object 
+* `Tracklist.tempo_changes` - this attr stores a list of all pretty_midi tempo objects. Tempo objects are tuples of (time_onset, bpm) 
+* `Tracklist.pulse` - this attr stores a list of time onset values (in seconds) of all metrical beats in the MIDI file 
+* `Tracklist.accented_beats` - this attr stores a list of onsets for all downbeat values in the MIDI file 
+* `Tracklist.track_list` - this attr stores a list of all Instrument objects. 
+
+## Tracklist.track_list 
+Tracklist.track_list also initialised as project_tracklist at runtime, is a list of Instrument objects. Instrument objects in Maestoso are very important and some of their attr and methods are:
+* `Tracklist.track_list[i].notes` - this attr stores a list of all Note objects within the instrument
+* `Tracklist.track_list[i].name` - this attr stores the instrument name 
+* `Tracklist.track_list[i].isdrum` - this attr is a bool value that tells whether an instrument is pitch based or percussion based 
+* `Tracklist.track_list[i].category` - this attr stores the category of the instrument 
+* `Tracklist.track_list[i].active` - this attr returns a bool value that tells whether the user has disabled/enabled the instrument 
+
+## The Note Object
+Notes are stored inside the `track_list` attr of `Tracklist ` and some of its methods and attr are:
+* `Note.pitch` - this attr stores a midi pitch value
+* `Note.start_time`- this attr stores the absolute start time of the note (in seconds)
+* `Note.end_time` - this attr stores the absolute end time of the note (in seconds)
+* `Note.velocity` - this attr stores the velocity (intensity/dynamics) of the note
+* `Note.ts` - this attr stores the instantaneous time signature 
+* `Note.note_length` - this attr stores the musical length of the note where 1 = Crotchet, 0.5 = Quaver etc.. 
+* `Note.return_duration()` - this attr returns the total duration of the note (in seconds)
