@@ -9,6 +9,7 @@ The UI consists of three important panels: the instrument panel, the toolbar and
 ### The instrument panel displays all the existing instruments in the MIDI file. 
 It is located on the left hand side of the screen and allows you to change the colour of the instrument (this colour will reflect in all polyphonic animations only) and disable/enable the instrument. Disabling an instrument will omit it from the main animation. 
 
+
 ### The toolbar lets you choose the theme and render animations. 
 It is located on the top of the screen and allows you to select from four animation types: Rhythm (denoted with a drum), Harmony (denoted with a cube), Monophony (denoted with a line plot) and Polyphony (denoted with a piano). By selecting the animation type, the drop down menu on the right side will be updated with all the themes categorised under it. You can simply select the theme from the dropdown menu. 
 
@@ -18,6 +19,7 @@ Themes can be managed by clicking on preferences in the filemenu and selecting t
 ***
 
 * Customise a theme by selecting "Edit selected theme". You will then be able to adjust the desired elements of that theme. 
+
 * You can also see the theme description by clicking on "Theme description" in order to know more about the theme and it's scope. 
 
 ### Additional Components 
