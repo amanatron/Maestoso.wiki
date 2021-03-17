@@ -65,4 +65,21 @@ This attr stores a list of two strings: ['Your Description Content','Your Footer
 ### `self.customizable_elements`
 This attr stores a list of all customizable attributes defined in the `__init__` method. To construct a customizable attribute, follow the syntactical guideline described below 
 
+### Creating Customizable Attributes 
+Maestoso offers a four widgets that a developer can use to display for customization. These widgets are:
+* Entry 
+* Colorbox 
+* Checkbox 
+* Dropdown Menu 
+
+In order to use these elements, an attribute must be assigned to the theme class in its `__init__` method that stores a list with the following index: 
+`self.your_customizable_element = [name_of_the_element,WIDGET_TYPE,default_val,....]`
+There are four accepted widget types which must be stored in the [1] index of your list as a string: "ENTRY","COLORBOX","DROPDOWN","CHECKBOX". 
+
+The first three elements of the list are the same for all widget types but some widgets have additional elements that must be stored in the correct index values. 
+* DROPDOWN: The dropdown widget takes a fourth input which is a list of all values you want the user to interact with during selection. 
+* ENTRY: The entry widget takes two extra inputs: index[3] = input range/char limit and index[4] takes the entry type: "str" or "int". If the entry is of type "int" the input range is stored as a tuple of (li,hi) where li = lowest possible input and hi = highest possible input. If the entry is of type "str" the input range value is replaced with a char limit integer value which tells Maestoso to limit the characters users can input. 
+
+## The ANIMATE method 
+All  
 
