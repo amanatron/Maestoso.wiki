@@ -36,3 +36,5 @@ Maestoso has several in-built functions that allow you to further breakdown trac
 * `Chord.start_time`
 * `Chord.end_time`
 
+# Theme Construction with Maestoso 
+Maestoso doesn't offer many built-in methods for drawing images and that is one of the reasons why the current version is a tad bit restrictive when it comes to customization of themes. Although, there are certain 
