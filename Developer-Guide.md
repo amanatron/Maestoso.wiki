@@ -81,5 +81,11 @@ The first three elements of the list are the same for all widget types but some 
 * ENTRY: The entry widget takes two extra inputs: index[3] = input range/char limit and index[4] takes the entry type: "str" or "int". If the entry is of type "int" the input range is stored as a tuple of (li,hi) where li = lowest possible input and hi = highest possible input. If the entry is of type "str" the input range value is replaced with a char limit integer value which tells Maestoso to limit the characters users can input. 
 
 ## The ANIMATE method 
-All  
+All Maestoso themes MUST have an all containing ANIMATE method. The ANIMATE method takes the following arguments:
+  `def ANIMATE(self,project_tracklist,PPQN,fps,output_dir,preview,preview_time):` 
+
+Within the ANIMATE method, the values of all customizable_attributes can be retrieved as this:
+`your_customizable_element = self.your_customizable_element[2]` where any user made any change is stored in exactly the same index as the default_value during initialization. 
+
+
 
