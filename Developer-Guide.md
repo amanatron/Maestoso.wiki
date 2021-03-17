@@ -37,4 +37,32 @@ Maestoso has several in-built functions that allow you to further breakdown trac
 * `Chord.end_time`
 
 # Theme Construction with Maestoso 
-Maestoso doesn't offer many built-in methods for drawing images and that is one of the reasons why the current version is a tad bit restrictive when it comes to customization of themes. Although, there are certain 
+Maestoso doesn't offer many built-in methods for drawing images and that is one of the reasons why the current version is a tad bit restrictive when it comes to customization of themes. Although, there are certain syntactical rules that must be following and some guidelines that could be used to make your process easier. 
+
+## Importing Themes
+All themes can be imported using the "import theme" option in the filemenu and conversely they can be manually added to the THEMES folder in the main dir. 
+## Theme construction Syntax 
+Maestoso initialises all themes at startup and therefore it's crucial that all themes use the following commands in their `__init__` method 
+1. The init command must take a `tracklist` argument. 
+2. The init command must have the following attrs:
+   * `self.category`
+   * `self.display_name`
+   * `self.theme_description`
+   * `self.customizable_elements`
+
+***
+
+
+### `self.category` 
+This attr stores a str value of either: 'RHYTHM', 'POLYPHONIC','HARMONY' or 'MONOPHONIC'. 
+
+### `self.display_name`
+This attr stores a str value that is used by Maestoso to display the name of your theme in it's widgets. 
+
+### `self.theme_description`
+This attr stores a list of two strings: ['Your Description Content','Your Footer'] 
+
+### `self.customizable_elements`
+This attr stores a list of all customizable attributes defined in the `__init__` method. To construct a customizable attribute, follow the syntactical guideline described below 
+
+
